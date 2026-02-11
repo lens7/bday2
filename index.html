@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Riya 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(145deg, #fbc2eb, #a6c1ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Soft floating background hearts */
+.bg-heart {
+    position: absolute;
+    font-size: 60px;
+    opacity: 0.08;
+    animation: floatBg 15s linear infinite;
+}
+
+@keyframes floatBg {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* Glass Card */
+.card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(25px);
+    padding: 40px 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    width: 92%;
+    max-width: 420px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #5b2a86;
+}
+
+h2 {
+    margin: 20px 0 35px;
+    font-weight: 400;
+    color: #6a3093;
+    font-size: 18px;
+}
+
+.buttons {
+    position: relative;
+    height: 120px;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Touch feel */
+button:active {
+    transform: scale(0.95);
+}
+
+/* YES */
+#yesBtn {
+    background: linear-gradient(135deg, #8e2de2, #ff4e8d);
+    color: white;
+    left: 18%;
+    top: 40px;
+}
+
+/* NO */
+#noBtn {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    left: 55%;
+    top: 40px;
+}
+
+#loveMessage {
+    display: none;
+    margin-top: 30px;
+    font-size: 18px;
+    color: #5b2a86;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating hearts after YES */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background decorative hearts -->
+<div class="bg-heart" style="left:10%;">💖</div>
+<div class="bg-heart" style="left:70%; animation-duration:18s;">💗</div>
+<div class="bg-heart" style="left:40%; animation-duration:20s;">💕</div>
+
+<!-- Audio -->
+<audio id="yesMusic" src="yes.mp3"></audio>
+<audio id="noMusic" src="no.mp3"></audio>
+
+<div class="card">
+    <h1>Riya 💖</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yesBtn">Yes 😍</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="loveMessage">
+        💖 You said YES!!! 💖 <br><br>
+        Thank you for making me RIYU PAGLU,<br>
+        will love you more and more day by day ❤️✨
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const loveMessage = document.getElementById("loveMessage");
+const buttonArea = document.getElementById("buttonArea");
+const yesMusic = document.getElementById("yesMusic");
+const noMusic = document.getElementById("noMusic");
+
+let yesScale = 1;
+
+// Move NO button
+function moveNoButton() {
+    const areaRect = buttonArea.getBoundingClientRect();
+    const maxX = areaRect.width - noBtn.offsetWidth;
+    const maxY = areaRect.height - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    yesScale += 0.08;
+    yesBtn.style.transform = "scale(" + yesScale + ")";
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+noBtn.addEventListener("click", function(e){
+    e.preventDefault();
+    moveNoButton();
+});
+
+// Smooth music fade-in
+function fadeInMusic(audio) {
+    audio.volume = 0;
+    audio.play();
+    let fade = setInterval(() => {
+        if (audio.volume < 0.9) {
+            audio.volume += 0.05;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+}
+
+// YES click
+yesBtn.addEventListener("click", function() {
+    noMusic.pause();
+    fadeInMusic(yesMusic);
+
+    loveMessage.style.display = "block";
+    buttonArea.style.display = "none";
+    startHearts();
+});
+
+// Floating hearts
+function startHearts() {
+    setInterval(function() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
